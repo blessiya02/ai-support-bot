@@ -2,3 +2,7 @@ venv/
 __pycache__/
 backend/.env
 backend/support.db
+.env
+__pycache__/
+venv/
+support.db
