@@ -3,6 +3,27 @@ from datetime import datetime
 
 DB_NAME = "support.db"
 
+def initialize_database():
+
+    conn = sqlite3.connect(DB_NAME)
+
+    cursor = conn.cursor()
+
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS tickets (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       query TEXT,
+       status TEXT,
+       assigned_to TEXT,
+       chat_id TEXT,
+       created_at TEXT
+    )
+    ''')
+
+    conn.commit()
+
+    conn.close()
+
 
 def create_ticket(user_query, chat_id):
 
@@ -170,3 +191,5 @@ def has_open_ticket(chat_id):
     conn.close()
 
     return result
+
+initialize_database()
