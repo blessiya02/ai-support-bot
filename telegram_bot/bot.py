@@ -56,7 +56,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # HUMAN ESCALATION
 
-    if data["escalate"]:
+    if data["escalate"] and "currently being handled" not in data["answer"]:
 
         reply += "\n\n⚠ Escalated to Human Support"
 
